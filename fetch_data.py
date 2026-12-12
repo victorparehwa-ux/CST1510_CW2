@@ -11,13 +11,13 @@ import requests
 
 # ---- Settings: the only part you change for your own data ----------------
 
-URL ="https://disease.sh/v3/covid-19/countries/""china,russia,canada,united states,india,brazil,australia,kazakhstan,""algeria,saudi arabia,mexico,indonesia,sudan,libya,iran,mongolia,peru,""chad,niger,angola,mali,south africa,colombia,ethiopia,bolivia,mauritania,""egypt,tanzania,nigeria,venezuela,namibia,pakistan,mozambique,turkey,""chile,zambia,myanmar,afghanistan,somalia,ukraine,madagascar,botswana,""kenya,france,thailand,spain,uzbekistan,iraq,paraguay,japan,germany,""vietnam,malaysia,poland,italy,uk"
+URL = "https://disease.sh/v3/covid-19/countries"
 PARAMS = {}
 RECORDS_KEY = None                # the key that holds the list of records (None if the reply is already a list)
 
-RENAME = {"deathsPerOneMillion": "death_rate"}                       # ugly column name -> short column name
-KEEP = ["country", "cases", "deaths", "death_rate"]                         # the columns you want, e.g. ["country", "continent", "cases"]
-MUST_HAVE = ["country"]                    # drop any row that is empty in these columns
+RENAME = {}                       # ugly column name -> short column name
+KEEP = []                         # the columns you want, e.g. ["country", "continent", "cases"]
+MUST_HAVE = []                    # drop any row that is empty in these columns
 
 RAW_FILE = Path(__file__).parent / "DATA" / "raw.csv"
 
@@ -64,4 +64,3 @@ if __name__ == "__main__":
         table = tidy_data(table)
         print(table.head())
         save_data(table, RAW_FILE)
-        
